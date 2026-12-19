@@ -18,18 +18,19 @@ main { position:relative; min-height:100%; overflow:hidden }
 
 .home { display:grid; justify-items:center; align-content:center; animation:show .4s ease-out }
 @keyframes show { from { opacity:0; translate:0 10px } }
-section { width:100%; padding-top:24px; text-align:center }
-nav { display:grid; gap:12px; width:min(265px,78vw); margin:24px auto 0 }
+section { width:max-content; max-width:100%; padding-top:24px; text-align:center }
+nav { display:grid; gap:10px; width:min(82%,220px); margin:24px auto 0 }
 nav a {
-  display:grid; grid-template-columns:24px 1fr; gap:18px; align-items:center;
+  display:grid; grid-template-columns:20px 1fr; gap:8px; align-items:center;
   border-radius:60px; background:#090909; color:white; text-decoration:none;
-  font-size:17px; font-weight:600; padding:17px 26px;
+  font-size:clamp(14px,min(3.75vw,3.75vh),16px); font-weight:600;
+  min-height:44px; padding:10px 7%;
 }
+nav svg { width:20px; height:20px }
 nav a:hover { background:#373737 }
 .poses { width:min(75vw,32svh); aspect-ratio:2/3; overflow:hidden }
 .poses img { width:300%; vertical-align:top }
 footer { background:black; padding:12px 5vw; display:flex; justify-content:flex-end }
 footer img { display:block; width:clamp(100px,13vw,145px) }
-@media(max-width:720px) { nav a { padding:11px 24px; font-size:16px } }
 @media(prefers-reduced-motion:reduce) { .home { animation:none } }
 
