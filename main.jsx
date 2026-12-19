@@ -8,10 +8,14 @@ const links = [
   ['Instagram', 'Instagram', import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/dmens.in?evlk=MWhtbnB5emthcXN6eA==']
 ];
 
+function prefersReducedMotion() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function SeatedGallery() {
   const [pose, setPose] = useState(0);
   React.useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     const timer = setInterval(() => setPose(current => (current + 1) % 9), 2400);
     return () => clearInterval(timer);
   }, []);
@@ -27,7 +31,7 @@ function SeatedGallery() {
 }
 
 function App() {
-  const [walking, setWalking] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [walking, setWalking] = useState(() => !prefersReducedMotion());
 
   return <>
 
