@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const links = [
-  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://www.google.com/maps/search/D+Menswear'],
+  ['Google', 'Google Review', import.meta.env.VITE_REVIEW_URL || 'https://search.google.com/local/writereview?placeid=ChIJ214mWgBDfDkRM0iwZx1PI2U'],
   ['WhatsApp', 'WhatsApp', import.meta.env.VITE_WHATSAPP_URL || 'https://wa.me/?text=D%20Menswear'],
   ['Instagram', 'Instagram', import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/dmens.in?evlk=MWhtbnB5emthcXN6eA==']
 ];
